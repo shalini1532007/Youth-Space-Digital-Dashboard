@@ -1,0 +1,12 @@
+{
+  "appId": "org.dreamadream.youthspace",
+  "appName": "Youth Space",
+  "webDir": "capacitor-web",
+  "server": {
+    "url": "http://10.0.2.2:3000",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
