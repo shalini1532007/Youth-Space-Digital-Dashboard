@@ -6,112 +6,47 @@
     <title>TEST QR Entry — Youth Voice &amp; Feedback Channel</title>
     <style>
       :root {
-        --brand: #18786b;
-        --brand-dark: #145c52;
-        --brand-soft: #eefaf7;
-        --amber-bg: #fffbeb;
-        --amber-border: #fcd34d;
-        --amber-text: #78350f;
-        --bg: #f8fafc;
-        --card: #ffffff;
-        --text: #0f172a;
-        --muted: #475569;
-        --border: #cbd5e1;
-        --danger: #b91c1c;
-        --danger-bg: #fef2f2;
-        --ok-bg: #ecfdf5;
+        --brand: #18786b; --brand-dark: #145c52; --brand-soft: #eefaf7;
+        --amber-bg: #fffbeb; --amber-border: #fcd34d; --amber-text: #78350f;
+        --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+        --border: #cbd5e1; --danger: #b91c1c; --danger-bg: #fef2f2; --ok-bg: #ecfdf5;
       }
       * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.5;
-        font-size: 16px;
-      }
-      .test-banner {
-        background: var(--amber-bg);
-        border-bottom: 1px solid var(--amber-border);
-        color: var(--amber-text);
-        padding: 10px 14px;
-        text-align: center;
-        font-size: 13px;
-        font-weight: 700;
-      }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 16px; }
+      .test-banner { background: var(--amber-bg); border-bottom: 1px solid var(--amber-border); color: var(--amber-text); padding: 10px 14px; text-align: center; font-size: 13px; font-weight: 700; }
       .phone-shell { max-width: 460px; margin: 0 auto; padding: 16px 14px 40px; }
-      .card {
-        background: var(--card);
-        border: 1px solid #e2e8f0;
-        border-radius: 18px;
-        padding: 18px;
-        margin-bottom: 14px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      }
-      .badge {
-        display: inline-block;
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 700;
-        background: var(--amber-bg);
-        color: var(--amber-text);
-        border: 1px solid var(--amber-border);
-      }
+      .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
+      .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
       .badge-brand { background: var(--brand-soft); color: var(--brand-dark); border-color: #99f6e4; }
       h1 { font-size: 22px; line-height: 1.25; margin: 10px 0 6px; }
       h2 { font-size: 17px; margin: 0 0 8px; }
       p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
       .qr-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-      .qr-box {
-        width: 112px; height: 112px; padding: 8px; border-radius: 12px;
-        border: 1px solid var(--border); background: #fff; flex-shrink: 0;
-      }
+      .qr-box { width: 112px; height: 112px; padding: 8px; border-radius: 12px; border: 1px solid var(--border); background: #fff; flex-shrink: 0; }
       .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-      .type-btn {
-        min-height: 54px; padding: 10px 12px; border-radius: 14px;
-        border: 1.5px solid var(--border); background: #fff; color: var(--text);
-        font-size: 14px; font-weight: 700; text-align: left; cursor: pointer;
-      }
+      .type-btn { min-height: 54px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--border); background: #fff; color: var(--text); font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
       .type-btn small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
       .type-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
       .type-btn.active small { color: #ccfbf1; }
       label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
-      input[type='text'], select, textarea {
-        width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 12px;
-        border: 1.5px solid var(--border); font-size: 16px; font-family: inherit;
-        background: #fff; color: var(--text);
-      }
+      input[type='text'], select, textarea { width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 16px; font-family: inherit; background: #fff; color: var(--text); }
       textarea { min-height: 104px; resize: vertical; }
       .field-error { color: var(--danger); font-size: 13px; font-weight: 600; margin-top: 4px; }
-      .alert-error {
-        background: var(--danger-bg); border: 1px solid #fecaca; color: var(--danger);
-        border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px;
-      }
-      .alert-ok {
-        background: var(--ok-bg); border: 1px solid #a7f3d0; color: #065f46;
-        border-radius: 14px; padding: 14px; font-size: 14px; margin-bottom: 14px;
-      }
+      .alert-error { background: var(--danger-bg); border: 1px solid #fecaca; color: var(--danger); border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+      .alert-ok { background: var(--ok-bg); border: 1px solid #a7f3d0; color: #065f46; border-radius: 14px; padding: 14px; font-size: 14px; margin-bottom: 14px; }
       .anon-box { margin-top: 14px; padding: 12px; border-radius: 12px; background: #f1f5f9; }
       .check-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 700; margin: 0; cursor: pointer; }
       .check-row input { width: 20px; height: 20px; }
-      .submit-btn {
-        width: 100%; min-height: 50px; margin-top: 16px; border: none; border-radius: 14px;
-        background: var(--brand); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
-      }
+      .submit-btn { width: 100%; min-height: 50px; margin-top: 16px; border: none; border-radius: 14px; background: var(--brand); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; }
       .vote-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-top: 10px; background: #f8fafc; }
-      .vote-btn {
-        min-height: 44px; padding: 8px 14px; border-radius: 10px; border: none;
-        background: var(--brand); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
-      }
+      .vote-btn { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: none; background: var(--brand); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
       .vote-btn:disabled { background: #d1fae5; color: #065f46; cursor: default; }
+      .log-item { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 13px; }
       .hidden { display: none !important; }
     </style>
   </head>
   <body>
-    <div class="test-banner">
-      TEST DEMO PAGE — Pointed to by a team-controlled test QR code (No real young people's data stored)
-    </div>
+    <div class="test-banner">TEST DEMO PAGE — Team-controlled test QR link (Stores no real young people's personal data)</div>
     <main class="phone-shell">
       <section class="card">
         <div class="qr-row">
@@ -125,17 +60,17 @@
             <span class="badge">TEST QR ADDRESS · DEMO</span>
             <h1>Youth Space Voice Channel</h1>
             <p style="margin-bottom: 4px;"><strong>Test link:</strong> <code>http://localhost:3000/submit</code></p>
-            <p style="margin: 0;">No account needed. Choose what you want to share below.</p>
+            <p style="margin: 0;">Phone-friendly QR entry page. No login required.</p>
           </div>
         </div>
       </section>
       <section class="card" style="background: #fffbeb; border-color: #fde68a;">
         <p style="color: #78350f; margin: 0;">
-          <strong>Privacy Notice:</strong> Please do not enter real names, phone numbers, home addresses, or private personal information. Submissions are reviewed by centre staff before appearing publicly.
+          <strong>Privacy &amp; Data Handling:</strong> Do not enter real names, phone numbers, emails, or home addresses. Anonymous submissions store <code>nickname: null</code> and zero personal data. Submissions wait for staff moderation before public display.
         </p>
       </section>
       <section class="card">
-        <span class="badge badge-brand">Step 1 · Choose Entry Type</span>
+        <span class="badge badge-brand">Step 1 · Select Entry Type</span>
         <div class="type-grid" role="tablist" aria-label="Submission types">
           <button type="button" class="type-btn active" data-type="idea">1. Share an Idea<small>Improve our centre</small></button>
           <button type="button" class="type-btn" data-type="activity">2. Suggest Activity<small>Club or hangout</small></button>
@@ -144,7 +79,7 @@
         </div>
       </section>
       <section id="confirm-box" class="alert-ok hidden" role="status">
-        <strong>Submission Confirmed (Demo Mode)</strong>
+        <strong>Submission Confirmed!</strong>
         <p id="confirm-details" style="color: #065f46; margin: 6px 0 0;"></p>
       </section>
       <section id="form-card" class="card">
@@ -170,7 +105,7 @@
           <textarea id="entry-desc" name="description" maxlength="1500" placeholder="Describe your idea, activity suggestion, or feedback..."></textarea>
           <div id="err-desc" class="field-error hidden"></div>
           <div class="anon-box">
-            <label class="check-row"><input id="entry-anon" type="checkbox" checked />Submit anonymously (recommended)</label>
+            <label class="check-row"><input id="entry-anon" type="checkbox" checked />Submit anonymously (stores no identifying info)</label>
             <div id="nick-wrap" class="hidden">
               <label for="entry-nick" style="margin-top: 8px;">Optional Nickname (never real personal data)</label>
               <input id="entry-nick" type="text" maxlength="40" placeholder="e.g., CreativeSpark" />
@@ -182,23 +117,29 @@
       <section id="vote-card" class="card hidden">
         <span class="badge badge-brand">Step 2 · Vote on Approved Proposals</span>
         <h2 style="margin-top: 8px;">Simulated Sample Proposals</h2>
-        <p>Tap Vote once per proposal (anonymous demo session).</p>
+        <p>Tap Vote once per proposal. Anonymous duplicate-vote protection stays in this browser session without storing personal data.</p>
         <div class="vote-card">
           <strong>[Sample] Quiet Cushion Corner for Afternoon Reading</strong>
           <p style="margin: 4px 0 8px;">Add 6 washable floor cushions and a warm reading lamp.</p>
-          <button type="button" class="vote-btn" data-vote-id="1">Vote (<span class="v-count">12</span>)</button>
+          <button type="button" class="vote-btn" data-vote-title="[Sample] Quiet Cushion Corner for Afternoon Reading">Vote (<span class="v-count">12</span>)</button>
         </div>
         <div class="vote-card">
           <strong>[Sample] Peer Photography &amp; Storytelling Walk</strong>
           <p style="margin: 4px 0 8px;">Saturday neighborhood walk using shared centre cameras.</p>
-          <button type="button" class="vote-btn" data-vote-id="2">Vote (<span class="v-count">9</span>)</button>
+          <button type="button" class="vote-btn" data-vote-title="[Sample] Peer Photography & Storytelling Walk">Vote (<span class="v-count">9</span>)</button>
         </div>
+      </section>
+      <section class="card">
+        <h2>In-Memory Demo Receipt Log</h2>
+        <p style="margin-bottom: 4px;">Demonstrates anonymous &amp; non-PII data handling in memory only (cleared on page refresh; no real young people's data stored).</p>
+        <div id="demo-log"><p style="font-size: 13px; color: #64748b; margin: 6px 0 0;">No entries submitted in this demo session yet.</p></div>
       </section>
     </main>
     <script>
       (function () {
         var activeType = 'idea';
         var headings = { idea: 'Share an Idea', activity: 'Suggest an Activity', feedback: 'Give Feedback' };
+        var demoEntries = [];
         var typeButtons = document.querySelectorAll('.type-btn');
         var formCard = document.getElementById('form-card');
         var voteCard = document.getElementById('vote-card');
@@ -216,11 +157,29 @@
         var errDesc = document.getElementById('err-desc');
         var confirmBox = document.getElementById('confirm-box');
         var confirmDetails = document.getElementById('confirm-details');
+        var demoLog = document.getElementById('demo-log');
         function clearErrors() {
           formError.classList.add('hidden');
           errTitle.classList.add('hidden');
           errCategory.classList.add('hidden');
           errDesc.classList.add('hidden');
+        }
+        function renderLog() {
+          if (demoEntries.length === 0) return;
+          demoLog.innerHTML = '';
+          demoEntries.forEach(function (entry) {
+            var div = document.createElement('div');
+            div.className = 'log-item';
+            var strong = document.createElement('strong');
+            strong.textContent = entry.typeLabel + ': ' + entry.title;
+            var meta = document.createElement('div');
+            meta.style.color = '#475569';
+            meta.style.marginTop = '2px';
+            meta.textContent = 'isAnonymous=' + entry.isAnonymous + ', nickname=' + (entry.nickname === null ? 'null' : '"' + entry.nickname + '"') + ', status=' + entry.status;
+            div.appendChild(strong);
+            div.appendChild(meta);
+            demoLog.appendChild(div);
+          });
         }
         typeButtons.forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -255,29 +214,15 @@
           var catVal = categoryInput.value.trim();
           var descVal = descInput.value.trim();
           var hasError = false;
-          if (titleVal.length < 4) {
-            errTitle.textContent = 'Please enter a title (at least 4 characters).';
-            errTitle.classList.remove('hidden');
-            hasError = true;
-          }
-          if (!catVal) {
-            errCategory.textContent = 'Please select a relevant category.';
-            errCategory.classList.remove('hidden');
-            hasError = true;
-          }
-          if (descVal.length < 10) {
-            errDesc.textContent = 'Please enter at least 10 characters of detail.';
-            errDesc.classList.remove('hidden');
-            hasError = true;
-          }
-          if (hasError) {
-            formError.textContent = 'Please fix the highlighted fields below. Your entered text has been preserved.';
-            formError.classList.remove('hidden');
-            return;
-          }
+          if (titleVal.length < 4) { errTitle.textContent = 'Please enter a title (at least 4 characters).'; errTitle.classList.remove('hidden'); hasError = true; }
+          if (!catVal) { errCategory.textContent = 'Please select a relevant category.'; errCategory.classList.remove('hidden'); hasError = true; }
+          if (descVal.length < 10) { errDesc.textContent = 'Please enter at least 10 characters of detail.'; errDesc.classList.remove('hidden'); hasError = true; }
+          if (hasError) { formError.textContent = 'Please fix the highlighted fields below. Your entered text has been preserved.'; formError.classList.remove('hidden'); return; }
           var isAnon = anonCheckbox.checked;
-          var nickText = isAnon ? 'Anonymous (no personal details saved)' : 'Nickname: ' + (nickInput.value.trim() || 'Optional omitted');
-          confirmDetails.textContent = headings[activeType] + ' "' + titleVal + '" (' + catVal + ') received — ' + nickText + '. Sent to staff moderation queue before public display.';
+          var storedNick = isAnon ? null : nickInput.value.trim() || null;
+          demoEntries.unshift({ typeLabel: headings[activeType], title: titleVal, isAnonymous: isAnon, nickname: storedNick, status: 'pending_staff_review' });
+          renderLog();
+          confirmDetails.textContent = headings[activeType] + ' "' + titleVal + '" (' + catVal + ') received — ' + (isAnon ? 'Anonymous (nickname=null, zero personal data stored)' : 'Nickname: ' + (storedNick || 'Omitted')) + '. Sent to staff moderation queue.';
           confirmBox.classList.remove('hidden');
           form.reset();
           anonCheckbox.checked = true;
@@ -287,9 +232,15 @@
           btn.addEventListener('click', function () {
             if (btn.disabled) return;
             var countSpan = btn.querySelector('.v-count');
-            countSpan.textContent = String(Number(countSpan.textContent) + 1);
+            var newTotal = Number(countSpan.textContent) + 1;
+            countSpan.textContent = String(newTotal);
             btn.disabled = true;
-            btn.innerHTML = 'Voted (' + countSpan.textContent + ')';
+            btn.textContent = 'Voted (' + newTotal + ')';
+            var propTitle = btn.getAttribute('data-vote-title');
+            demoEntries.unshift({ typeLabel: 'Vote on Proposed Change', title: propTitle, isAnonymous: true, nickname: null, status: 'counted_anonymously' });
+            renderLog();
+            confirmDetails.textContent = 'Anonymous vote confirmed for "' + propTitle + '" (total: ' + newTotal + '). Zero personal data stored.';
+            confirmBox.classList.remove('hidden');
           });
         });
       })();

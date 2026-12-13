@@ -444,12 +444,23 @@ export function SubmissionChannelClient({
                   <h3 className="mt-2 font-bold text-slate-900">{idea.title}</h3>
                   <p className="mt-1 text-xs text-slate-600">{idea.description}</p>
                 </div>
-                <div className="mt-4">
+              <div className="mt-4">
                   <VoteButton
                     targetType="submission"
                     targetId={idea.id}
                     initialCount={idea.voteCount}
                     initialHasVoted={idea.hasVoted}
+                    onVoted={() => {
+                      setLastSubmittedSummary({
+                        typeLabel: 'Vote on Proposed Change',
+                        title: idea.title,
+                        isAnonymous: true,
+                        nickname: null,
+                      });
+                      setSuccessMessage(
+                        `Your anonymous vote for "${idea.title}" was counted! No personal data was stored.`,
+                      );
+                    }}
                   />
                 </div>
               </div>
@@ -476,6 +487,17 @@ export function SubmissionChannelClient({
                     targetId={prop.id}
                     initialCount={prop.voteCount}
                     initialHasVoted={prop.hasVoted}
+                    onVoted={() => {
+                      setLastSubmittedSummary({
+                        typeLabel: 'Vote on Space Proposal',
+                        title: prop.title,
+                        isAnonymous: true,
+                        nickname: null,
+                      });
+                      setSuccessMessage(
+                        `Your anonymous vote for "${prop.title}" was counted! No personal data was stored.`,
+                      );
+                    }}
                   />
                 </div>
               </div>

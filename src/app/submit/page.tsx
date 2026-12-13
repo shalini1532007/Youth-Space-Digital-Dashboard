@@ -42,18 +42,25 @@ export default async function SubmitPage({
   const votableProposals = publicProposals.filter((p) => p.status !== 'rejected');
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
-          Component 1 · Youth Idea &amp; Voice Channel
-        </p>
-        <h1 className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+    <div className="mx-auto max-w-4xl space-y-6">
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+            Component 1 · Youth Idea &amp; Voice QR Entry Channel
+          </span>
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+            No Login · Stores Zero Real Young People&apos;s Data
+          </span>
+        </div>
+        <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
           Share Your Voice — No Account Required
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Welcome! Every idea, activity suggestion, feedback note, or space proposal helps shape our centre.
+        <p className="text-sm text-slate-600">
+          Mobile-first QR entry page accepting all four participation types (Share an Idea, Suggest an Activity, Give Feedback, and Vote on a Proposed Change), including anonymous submissions.
         </p>
       </div>
+
+      <QrCodeCard path="/submit" />
 
       <SubmissionChannelClient
         initialMode={initialMode}
@@ -64,8 +71,6 @@ export default async function SubmitPage({
         votableIdeas={votableIdeas}
         votableProposals={votableProposals}
       />
-
-      <QrCodeCard path="/submit" />
     </div>
   );
 }
