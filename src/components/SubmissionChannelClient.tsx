@@ -686,12 +686,12 @@ export function SubmissionChannelClient({
 
           {/* Anonymous Toggle */}
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-            <label className="flex items-center gap-2.5 text-sm font-semibold text-slate-800 cursor-pointer">
+            <label className="flex min-h-[44px] items-center gap-3 text-sm font-semibold text-slate-800 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isAnonymous}
                 onChange={(e) => setIsAnonymous(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-brand-600"
+                className="h-5 w-5 shrink-0 rounded border-slate-300 text-brand-600"
               />
               Submit anonymously (recommended — no identifying information stored)
             </label>
@@ -834,12 +834,12 @@ export function SubmissionChannelClient({
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-            <label className="flex items-center gap-2.5 text-sm font-semibold text-slate-800 cursor-pointer">
+            <label className="flex min-h-[44px] items-center gap-3 text-sm font-semibold text-slate-800 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isAnonymous}
                 onChange={(e) => setIsAnonymous(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-brand-600"
+                className="h-5 w-5 shrink-0 rounded border-slate-300 text-brand-600"
               />
               Submit anonymously (no name or personal detail saved)
             </label>
