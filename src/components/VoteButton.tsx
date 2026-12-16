@@ -8,11 +8,13 @@ export function VoteButton({
   targetId,
   initialCount,
   initialHasVoted,
+  onVoted,
 }: {
   targetType: 'submission' | 'space_proposal';
   targetId: number;
   initialCount: number;
   initialHasVoted: boolean;
+  onVoted?: (newCount: number) => void;
 }) {
   const [count, setCount] = useState(initialCount);
   const [hasVoted, setHasVoted] = useState(initialHasVoted);
@@ -43,7 +45,8 @@ export function VoteButton({
       }
       setCount(data.voteCount);
       setHasVoted(true);
-      setMessage('Vote counted! Thank you.');
+      setMessage('Vote recorded anonymously! Thank you.');
+      onVoted?.(data.voteCount);
     } catch {
       setIsError(true);
       setMessage('Network error while voting. Please try again.');

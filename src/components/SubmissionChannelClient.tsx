@@ -81,6 +81,12 @@ export function SubmissionChannelClient({
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [lastSubmittedSummary, setLastSubmittedSummary] = useState<{
+    typeLabel: string;
+    title: string;
+    isAnonymous: boolean;
+    nickname: string | null;
+  } | null>(null);
 
   const channelButtons: Array<{
     id: ChannelMode;
@@ -147,11 +153,31 @@ export function SubmissionChannelClient({
     e.preventDefault();
     if (mode === 'vote' || mode === 'space_proposal') return;
 
-    setSubmitting(true);
     setError(null);
     setFieldErrors({});
     setSuccessMessage(null);
 
+    const clientErrors: Record<string, string[]> = {};
+    if (title.trim().length < 4) {
+      clientErrors.title = ['Title is required (at least 4 characters).'];
+    }
+    if (description.trim().length < 10) {
+      clientErrors.description = [
+        'Please share at least 10 characters of detail so staff can review clearly.',
+      ];
+    }
+    if (!category) {
+      clientErrors.category = ['Please select a category.'];
+    }
+    if (Object.keys(clientErrors).length > 0) {
+      setFieldErrors(clientErrors);
+      setError(
+        'Please fix the highlighted fields below. Your entered text has been kept.',
+      );
+      return;
+    }
+
+    setSubmitting(true);
     try {
       const res = await fetch('/api/submissions', {
         method: 'POST',
@@ -167,16 +193,33 @@ export function SubmissionChannelClient({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || 'Please fix the highlighted fields.');
+        setError(
+          data.error ||
+            'Please fix the highlighted fields. Your entered text has been preserved.',
+        );
         if (data.fieldErrors) setFieldErrors(data.fieldErrors);
         return;
       }
+      const modeLabel =
+        mode === 'idea'
+          ? 'Idea'
+          : mode === 'activity_suggestion'
+            ? 'Activity Suggestion'
+            : 'Feedback';
+      setLastSubmittedSummary({
+        typeLabel: modeLabel,
+        title: title.trim(),
+        isAnonymous,
+        nickname: isAnonymous ? null : nickname.trim() || null,
+      });
       setSuccessMessage(data.message);
       setTitle('');
       setDescription('');
       setNickname('');
     } catch {
-      setError('Network error while saving your submission. Your text is preserved—please try again.');
+      setError(
+        'Network error while saving your submission. Your text is preserved—please try again.',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -184,11 +227,39 @@ export function SubmissionChannelClient({
 
   async function handleSubmitProposal(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitting(true);
     setError(null);
     setFieldErrors({});
     setSuccessMessage(null);
 
+    const clientErrors: Record<string, string[]> = {};
+    if (title.trim().length < 4) {
+      clientErrors.title = ['Proposal title is required (at least 4 characters).'];
+    }
+    if (description.trim().length < 10) {
+      clientErrors.description = ['Overview description must be at least 10 characters.'];
+    }
+    if (currentCondition.trim().length < 8) {
+      clientErrors.currentCondition = [
+        'Describe the current space condition (at least 8 characters).',
+      ];
+    }
+    if (proposedCondition.trim().length < 8) {
+      clientErrors.proposedCondition = [
+        'Describe the proposed space condition (at least 8 characters).',
+      ];
+    }
+    if (reason.trim().length < 8) {
+      clientErrors.reason = ['Explain why this change helps (at least 8 characters).'];
+    }
+    if (Object.keys(clientErrors).length > 0) {
+      setFieldErrors(clientErrors);
+      setError(
+        'Please fix the highlighted fields below. Your entered text has been kept.',
+      );
+      return;
+    }
+
+    setSubmitting(true);
     const chosenSketch = uploadedSketchUrl || sketchChoice;
     const sketchObj = PROTOTYPE_SKETCHES.find((s) => s.id === chosenSketch);
 
@@ -211,10 +282,19 @@ export function SubmissionChannelClient({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || 'Please review the highlighted fields.');
+        setError(
+          data.error ||
+            'Please review the highlighted fields. Your entered text has been preserved.',
+        );
         if (data.fieldErrors) setFieldErrors(data.fieldErrors);
         return;
       }
+      setLastSubmittedSummary({
+        typeLabel: 'Space-Change Proposal',
+        title: title.trim(),
+        isAnonymous,
+        nickname: isAnonymous ? null : nickname.trim() || null,
+      });
       setSuccessMessage(data.message);
       setTitle('');
       setDescription('');
@@ -224,7 +304,9 @@ export function SubmissionChannelClient({
       setNickname('');
       setUploadedSketchUrl('');
     } catch {
-      setError('Network error while saving proposal. Your text is preserved—please try again.');
+      setError(
+        'Network error while saving proposal. Your text is preserved—please try again.',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -293,6 +375,15 @@ export function SubmissionChannelClient({
             <div className="space-y-2">
               <p className="font-bold text-base">Submission Received!</p>
               <p className="text-sm">{successMessage}</p>
+              {lastSubmittedSummary && (
+                <p className="rounded-lg bg-white/80 px-3 py-2 text-xs text-emerald-900 border border-emerald-200">
+                  <strong>{lastSubmittedSummary.typeLabel}:</strong>{' '}
+                  {lastSubmittedSummary.title} ·{' '}
+                  {lastSubmittedSummary.isAnonymous
+                    ? 'Submitted anonymously'
+                    : `Nickname: ${lastSubmittedSummary.nickname || 'None'}`}
+                </p>
+              )}
               <div className="flex flex-wrap gap-2 pt-1">
                 <Link
                   href="/ideas"
@@ -353,12 +444,23 @@ export function SubmissionChannelClient({
                   <h3 className="mt-2 font-bold text-slate-900">{idea.title}</h3>
                   <p className="mt-1 text-xs text-slate-600">{idea.description}</p>
                 </div>
-                <div className="mt-4">
+              <div className="mt-4">
                   <VoteButton
                     targetType="submission"
                     targetId={idea.id}
                     initialCount={idea.voteCount}
                     initialHasVoted={idea.hasVoted}
+                    onVoted={() => {
+                      setLastSubmittedSummary({
+                        typeLabel: 'Vote on Proposed Change',
+                        title: idea.title,
+                        isAnonymous: true,
+                        nickname: null,
+                      });
+                      setSuccessMessage(
+                        `Your anonymous vote for "${idea.title}" was counted! No personal data was stored.`,
+                      );
+                    }}
                   />
                 </div>
               </div>
@@ -385,6 +487,17 @@ export function SubmissionChannelClient({
                     targetId={prop.id}
                     initialCount={prop.voteCount}
                     initialHasVoted={prop.hasVoted}
+                    onVoted={() => {
+                      setLastSubmittedSummary({
+                        typeLabel: 'Vote on Space Proposal',
+                        title: prop.title,
+                        isAnonymous: true,
+                        nickname: null,
+                      });
+                      setSuccessMessage(
+                        `Your anonymous vote for "${prop.title}" was counted! No personal data was stored.`,
+                      );
+                    }}
                   />
                 </div>
               </div>
@@ -394,6 +507,7 @@ export function SubmissionChannelClient({
       ) : mode === 'space_proposal' ? (
         /* Space-Change Proposal Form */
         <form
+          noValidate
           onSubmit={handleSubmitProposal}
           className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
         >
@@ -572,12 +686,12 @@ export function SubmissionChannelClient({
 
           {/* Anonymous Toggle */}
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-            <label className="flex items-center gap-2.5 text-sm font-semibold text-slate-800 cursor-pointer">
+            <label className="flex min-h-[44px] items-center gap-3 text-sm font-semibold text-slate-800 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isAnonymous}
                 onChange={(e) => setIsAnonymous(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-brand-600"
+                className="h-5 w-5 shrink-0 rounded border-slate-300 text-brand-600"
               />
               Submit anonymously (recommended — no identifying information stored)
             </label>
@@ -609,6 +723,7 @@ export function SubmissionChannelClient({
       ) : (
         /* Modes 1, 2, 3: Idea / Activity Suggestion / Feedback */
         <form
+          noValidate
           onSubmit={handleSubmitStandard}
           className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
         >
@@ -719,12 +834,12 @@ export function SubmissionChannelClient({
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-            <label className="flex items-center gap-2.5 text-sm font-semibold text-slate-800 cursor-pointer">
+            <label className="flex min-h-[44px] items-center gap-3 text-sm font-semibold text-slate-800 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isAnonymous}
                 onChange={(e) => setIsAnonymous(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-brand-600"
+                className="h-5 w-5 shrink-0 rounded border-slate-300 text-brand-600"
               />
               Submit anonymously (no name or personal detail saved)
             </label>

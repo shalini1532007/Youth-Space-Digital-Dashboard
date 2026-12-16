@@ -8,7 +8,7 @@
 
 ## Five Connected Components
 
-1. **Idea and Voice (`/submit`, `/ideas`, `/feedback`, `/vote`)** — QR-accessible mobile-first channel requiring no login, supporting anonymous or optional-nickname submissions, privacy notices, staff moderation, and privacy-preserving voting.
+1. **Idea and Voice (`/submit`, `/ideas`, `/feedback`, `/vote`, and standalone `/qr-entry-demo.html`)** — QR-accessible mobile-first channel requiring no login, clearly labeled as a **TEST / LOCAL DEMO QR LINK** when running on non-production hosts, supporting anonymous or optional-nickname submissions, privacy notices, required-field validation without losing entered text, staff moderation, and privacy-preserving voting. See [TASK2_QR_CHANNEL.md](./TASK2_QR_CHANNEL.md) and [docs/qr-entry-demo.html](./docs/qr-entry-demo.html).
 2. **Idea-to-Action Tracker (`/tracker`)** — Transparent 5-stage tracker (`Suggested` → `Under Discussion` → `Approved` → `In Progress` → `Done`) with responsible role labels and live progress comments.
 3. **Space Management (`/spaces`, `/activities`, `/events`, `/clubs`, `/responsibilities`, `/proposals`)** — Centre schedule, upcoming events calendar, clubs & peer learning, non-scoring shared-responsibility rota, and before-and-after space-change proposals.
 4. **Youth Leadership and Governance (`/leadership`, `/meetings`, `/charter`)** — Protected leadership dashboard, meeting agendas/decisions/follow-ups, editable Youth Space Charter with immutable revision history, and the Role Permissions Map.
